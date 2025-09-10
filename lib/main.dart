@@ -23,7 +23,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Flutter layout')),
+      appBar: AppBar(title: const Text('Flutter layout demo')),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -46,6 +46,7 @@ class HomeScreen extends StatelessWidget {
             Center(child: Text('List section')),
             ListSec(),
             HorizontalList(),
+
             GridList(),
             DiffListTypes(
               items: List<ListItem>.generate(
@@ -55,6 +56,7 @@ class HomeScreen extends StatelessWidget {
                     : MessageItem('Sender $i', 'Message body $i'),
               ),
             ),
+
             SpacedListItems(),
             LongLists(items: List<String>.generate(10, (i) => 'Item $i')),
           ],
@@ -95,7 +97,7 @@ class TitleSection extends StatelessWidget {
           ),
           /*3*/
           Icon(Icons.star, color: Colors.red[500]),
-          const Text('41'),
+          const Text('40'),
         ],
       ),
     );
@@ -186,24 +188,42 @@ class ListSec extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(
+    return Column(
+      children: [
+        Container(
           color: Colors.black,
-          width: 2.0,
-          style: BorderStyle.solid,
+          width: double.infinity,
+          padding: EdgeInsets.all(8),
+          child: Center(
+            child: const Text(
+              "Basic scroll",
+              style: TextStyle(color: Colors.white, fontSize: 24),
+            ),
+          ),
         ),
-      ),
-      child: SizedBox(
-        height: 250,
-        child: ListView(
-          children: const <Widget>[
-            ListTile(leading: Icon(Icons.map), title: Text('Map')),
-            ListTile(leading: Icon(Icons.photo_album), title: Text('Album')),
-            ListTile(leading: Icon(Icons.phone), title: Text('Phone')),
-          ],
+        Container(
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: Colors.black,
+              width: 2.0,
+              style: BorderStyle.solid,
+            ),
+          ),
+          child: SizedBox(
+            height: 250,
+            child: ListView(
+              children: const <Widget>[
+                ListTile(leading: Icon(Icons.map), title: Text('Map')),
+                ListTile(
+                  leading: Icon(Icons.photo_album),
+                  title: Text('Album'),
+                ),
+                ListTile(leading: Icon(Icons.phone), title: Text('Phone')),
+              ],
+            ),
+          ),
         ),
-      ),
+      ],
     );
   }
 }
@@ -215,27 +235,33 @@ class HorizontalList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: Container(
-        // decoration: BoxDecoration(
-        //   border: Border.all(
-        //     color: Colors.black,
-        //     width: 2.0,
-        //     style: BorderStyle.solid,
-        //   ),
-        // ),
-        child: SizedBox(
-          height: 150,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: <Widget>[
-              Container(width: 160, color: Colors.red),
-              Container(width: 160, color: Colors.blue),
-              Container(width: 160, color: Colors.green),
-              Container(width: 160, color: Colors.yellow),
-              Container(width: 160, color: Colors.orange),
-            ],
+      child: Column(
+        children: [
+          Container(
+            color: Colors.black,
+            width: double.infinity,
+            padding: EdgeInsets.all(8),
+            child: Center(
+              child: const Text(
+                "Horizontal",
+                style: TextStyle(color: Colors.white, fontSize: 24),
+              ),
+            ),
           ),
-        ),
+          SizedBox(
+            height: 150,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: <Widget>[
+                Container(width: 160, color: Colors.red),
+                Container(width: 160, color: Colors.blue),
+                Container(width: 160, color: Colors.green),
+                Container(width: 160, color: Colors.yellow),
+                Container(width: 160, color: Colors.orange),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -247,46 +273,77 @@ class GridList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
-      children: List.generate(4, (index) {
-        return Center(
-          child: Text(
-            'Item $index',
-            style: Theme.of(context).textTheme.headlineSmall,
+    return Column(
+      children: [
+        Container(
+          color: Colors.black,
+          width: double.infinity,
+          padding: EdgeInsets.all(8),
+          child: Center(
+            child: const Text(
+              "Grid",
+              style: TextStyle(color: Colors.white, fontSize: 24),
+            ),
           ),
-        );
-      }),
+        ),
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          children: List.generate(4, (index) {
+            return Container(
+              color: Colors.amber,
+              child: Center(
+                child: Text(
+                  'Item $index',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+              ),
+            );
+          }),
+        ),
+      ],
     );
   }
 }
 
-// list with different types of items
 class DiffListTypes extends StatelessWidget {
   final List<ListItem> items;
   const DiffListTypes({super.key, required this.items});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      child: ListView.builder(
-        physics: const NeverScrollableScrollPhysics(),
-        // Let the ListView know how many items it needs to build.
-        itemCount: items.length,
-        shrinkWrap: true,
-        // Provide a builder function. This is where the magic happens.
-        // Convert each item into a widget based on the type of item it is.
-        itemBuilder: (context, index) {
-          final item = items[index];
+    return Column(
+      children: [
+        Container(
+          color: Colors.black,
+          width: double.infinity,
+          padding: EdgeInsets.all(8),
+          child: Center(
+            child: const Text(
+              "Mixed lists",
+              style: TextStyle(color: Colors.white, fontSize: 24),
+            ),
+          ),
+        ),
+        SizedBox(
+          child: ListView.builder(
+            physics: const NeverScrollableScrollPhysics(),
 
-          return ListTile(
-            title: item.buildTitle(context),
-            subtitle: item.buildSubtitle(context),
-          );
-        },
-      ),
+            itemCount: items.length,
+            shrinkWrap: true,
+
+            itemBuilder: (context, index) {
+              final item = items[index];
+
+              return ListTile(
+                title: item.buildTitle(context),
+                subtitle: item.buildSubtitle(context),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }
@@ -329,12 +386,27 @@ class SpacedListItems extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const items = 4;
-    return ListView.separated(
-      itemCount: items,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      separatorBuilder: (context, index) => const SizedBox(height: 8),
-      itemBuilder: (context, index) => ItemWidget(text: 'Item $index'),
+    return Column(
+      children: [
+        Container(
+          color: Colors.black,
+          width: double.infinity,
+          padding: EdgeInsets.all(8),
+          child: Center(
+            child: const Text(
+              "Spaced lists",
+              style: TextStyle(color: Colors.white, fontSize: 24),
+            ),
+          ),
+        ),
+        ListView.separated(
+          itemCount: items,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          separatorBuilder: (context, index) => const SizedBox(height: 8),
+          itemBuilder: (context, index) => ItemWidget(text: 'Item $index'),
+        ),
+      ],
     );
   }
 }
@@ -352,7 +424,6 @@ class ItemWidget extends StatelessWidget {
   }
 }
 
-// Work with long list
 class LongLists extends StatelessWidget {
   final List<String> items;
 
@@ -360,14 +431,29 @@ class LongLists extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      itemCount: items.length,
-      shrinkWrap: true, // make it fit content
-      physics: NeverScrollableScrollPhysics(), // disable its own scroll
-      prototypeItem: ListTile(title: Text(items.first)),
-      itemBuilder: (context, index) {
-        return ListTile(title: Text(items[index]));
-      },
+    return Column(
+      children: [
+        Container(
+          color: Colors.black,
+          width: double.infinity,
+          padding: EdgeInsets.all(8),
+          child: Center(
+            child: const Text(
+              "Long lists",
+              style: TextStyle(color: Colors.white, fontSize: 24),
+            ),
+          ),
+        ),
+        ListView.builder(
+          itemCount: items.length,
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          prototypeItem: ListTile(title: Text(items.first)),
+          itemBuilder: (context, index) {
+            return ListTile(title: Text(items[index]));
+          },
+        ),
+      ],
     );
   }
 }
